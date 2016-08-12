@@ -29,7 +29,8 @@ zookeeper还有中临时节点。这些节点会在随着节点session的创建�
 ### perfomance
 * zookeeper性能真的很好吗？它的开发人员通过yahoo的使用证明了它的高性能。
 测试在一个2Ghz的骁龙服务器、两个stata 15k rpm的驱动器上进行，其中一个用于日志记录，快照写入操作系统的驱动器中。读写请求都是1k。服务个数决定zookeeper集群的大小，用大约30服务器模拟客户端请求，zk集群保证可以给客户提供链接（注：个人理解，加大请求量直到不能对外提供服务为止）。
-* 测试的是读写的吞吐量：https://zookeeper.apache.org/doc/r3.3.3/images/zkperfRW-3.2.jpg
+* 测试的是读写的吞吐量：![](https://zookeeper.apache.org/doc/r3.3.3/images/zkperfRW-3.2.jpg)
+
 * 结果：
 * Failure and recovery of a follower
 * Failure and recovery of a different follower
