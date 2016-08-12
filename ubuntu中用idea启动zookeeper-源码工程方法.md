@@ -1,4 +1,3 @@
-# ubuntu中用idea启动zookeeper 源码工程方法
 *  `sudo apt-get install ant`
 *  进入zookeeper解压后的目录。
    > cd /home/work/zookeeper-trunk/
