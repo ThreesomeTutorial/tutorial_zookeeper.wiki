@@ -8,7 +8,7 @@ znode节点中保存了包括用于数据改变的版本号、时间戳、acl，
 zookeeper还有中临时节点。这些节点会在随着节点session的创建而创建，随着session的结束而删除。临时节点在你某些场景中非常有用。
 
 ### simple api
- * zookeeper提供一些简单的命令，包括：
+ zookeeper提供一些简单的命令，包括：
 * create
  * 创建一个节点
 * delete
