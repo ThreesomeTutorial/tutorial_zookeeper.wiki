@@ -1,6 +1,20 @@
-### ZooKeeper: A Distributed Coordination Service for Distributed Applications
+> > [文章翻译自此处](https://zookeeper.apache.org/doc/r3.3.3/zookeeperOver.html)
+
+> ### ZooKeeper: A Distributed Coordination Service for Distributed Applications
 * zookeeper 是一个分布式、开源的协调服务，分布式应用程序可以通过它公共开的一组简单的原语，实现数据同步、配置管理、命名等更高级别的服务。它的数据模型类似文件系统的目录数结构。它运行在java环境下并绑定了c。
 * 协调服务很难控制，特别容易出现竞争条件和死锁。zookeeper设计的动机就是解决分布式应用程序协调的复杂性.
+
+* [Design Goals](#设计目标)
+* [Data model and the hierarchical namespace](#数据模型和层次命名空间)
+* [Nodes and ephemeral nodes](#节点以及临时节点)
+* [Conditional updates and watches](#带条件的更新和监听机制)
+* [Guarantees](#保证)
+* [Simple API](#simple api)
+* [Implementation](#实现)
+* [Uses](#使用)
+* [Performance](#perfomance)
+* [Reliability](#可靠性)
+* [The ZooKeeper Project](#zk项目)
 
 ### 设计目标
 * 简单。ZooKeeper可以通过一个共享的命名空间(类似与一个标准的文件系统)来实现分布式系统的协同处理。命名空间有Znode组成，Znode用于注册数据，因此很像文件和目录。但是，与普通的文件系统不一样的是,ZooKeeper的数据存储在内存中，这也就意味着ZooKeeper能够实现高吞吐和低延时。
