@@ -44,7 +44,7 @@ ZooKeeper支持监听的概念。客户端可以设置一个Znode的监听器。
 * 获取更多命令详情，可以参考：
 
 ### 实现
-* ZooKeeper组件展示了ZooKeeper服务的高层组件。除了请求处理器之外，组成ZooKeeper服务的每个服务器都可以复制自己的每个组件的副本。
+* ZooKeeper组件展示了ZooKeeper服务的高层组件。除了request processor，组成zookeeper服务的每个server都会在本地备份其它组件的拷贝
 ![](https://zookeeper.apache.org/doc/r3.3.3/images/zkcomponents.jpg)
 * 可复制的数据库由一个内存数据库，它包含整个的数据树。更新操作会记录到磁盘上用来故障恢复，并且写操作在作用到内存数据库之前会被串行化的记录到磁盘上。
 * 每一个ZooKeeper服务器都可以为客户端提供服务。但客户端通过连接一台服务器来提交请求。读请求可以被本地化的每一个数据库提供服务。改变服务器状态的请求，写请求会被一个一致性的协议处理。
