@@ -6,6 +6,7 @@
 * 简单。ZooKeeper可以通过一个共享的命名空间(类似与一个标准的文件系统)来实现分布式系统的协同处理。命名空间有Znode组成，Znode用于注册数据，因此很像文件和目录。但是，与普通的文件系统不一样的是,ZooKeeper的数据存储在内存中，这也就意味着ZooKeeper能够实现高吞吐和低延时。
 * ZooKeeper实现保证了高性能，高可用和严格的有序访问。ZooKeeper的性能说明它可以被用到大型的分布式系统中，ZooKeeper的可靠性保证了分布式系统不会出现单点故障。ZooKeeper严格的有序访问意味着客户端可以使用它来实现负责的同步原语(分布式锁)。
 * 复制。ZooKeeper的设计目标是可以通过复制到多台机器上构成一个整体来完成分布式协同处理。
+![](https://zookeeper.apache.org/doc/r3.3.3/images/zkservice.jpg)
 * 构造ZooKeeper服务的服务器直接可以知道彼此的存在(可以彼此通信，可以彼此知道在线吗？如何做到的？)。他们维护了一个状态的内存镜像，事务日志和持久化存储的镜像。服务集群中的多数机器是可用的，那ZooKeeper服务就是可用的。
 * 客户端连接一台的ZooKeeper服务器。客户端通过发送请求，获得响应，获取Watch事件(暂时没搞明白啥事Watch事件)和发送心跳来维持一个TCP连接。如果服务器的TCP连接中断，那么客户端将去与另一台服务器建立连接。
 * 有序。ZooKeeper服务器彼此通过一个数字更新所有ZooKeeper事务的顺序。可以通过这个顺序来实现高度抽象，像是同步原语。
@@ -44,7 +45,7 @@ ZooKeeper支持监听的概念。客户端可以设置一个Znode的监听器。
 
 ### 实现
 * ZooKeeper组件展示了ZooKeeper服务的高层组件。除了请求处理器之外，组成ZooKeeper服务的每个服务器都可以复制自己的每个组件的副本。
-![](https://zookeeper.apache.org/doc/r3.3.3/images/zkperfRW-3.2.jpg)
+![](https://zookeeper.apache.org/doc/r3.3.3/images/zkcomponents.jpg)
 * 可复制的数据库由一个内存数据库，它包含整个的数据树。更新操作会记录到磁盘上用来故障恢复，并且写操作在作用到内存数据库之前会被串行化的记录到磁盘上。
 * 每一个ZooKeeper服务器都可以为客户端提供服务。但客户端通过连接一台服务器来提交请求。读请求可以被本地化的每一个数据库提供服务。改变服务器状态的请求，写请求会被一个一致性的协议处理。
 * 作为一致性协议的一部分，来自客户端的所有写请求都被转发到一个唯一的服务器(Leader)。剩下的ZooKeeper服务器(Follower)接收来自Leader的消息提案并且协商消息的分发。消息层负责在Leader故障时替换Leader和在Leader和Followers之间进行同步。
@@ -66,5 +67,5 @@ ZooKeeper支持监听的概念。客户端可以设置一个Znode的监听器。
 
 ### 可靠性
 * 为了展示系统在植入失败时超时的情况，我们在7台服务器上运行了ZooKeeper服务。在先到相同的服务饱和下同时有30%的写操作。
-![](https://zookeeper.apache.org/doc/r3.3.3/images/zkperfRW-3.2.jpg)
+![](https://zookeeper.apache.org/doc/r3.3.3/images/zkperfreliability.jpg)
 * 通过这张图的非常重要的观察，首先，follower失败并且快速恢复，并且ZooKeeper能够维持失败情况下的高吞吐量。更重要的是，Leader选举算法能够保证系统快速恢复并保证足够的吞吐量。在观察中，ZooKeeper花费了至少200ms来选举一个新的Leader,第三，随着Followers恢复，ZooKeeper能够在启动处理请求时，能快速的提升吞吐。
