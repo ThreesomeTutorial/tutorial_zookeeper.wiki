@@ -68,4 +68,10 @@ ZooKeeper支持监听的概念。客户端可以设置一个Znode的监听器。
 ### 可靠性
 * 为了展示系统在植入失败时超时的情况，我们在7台服务器上运行了ZooKeeper服务。在先到相同的服务饱和下同时有30%的写操作。
 ![](https://zookeeper.apache.org/doc/r3.3.3/images/zkperfreliability.jpg)
-* 通过这张图的非常重要的观察，首先，follower失败并且快速恢复，并且ZooKeeper能够维持失败情况下的高吞吐量。更重要的是，Leader选举算法能够保证系统快速恢复并保证足够的吞吐量。在观察中，ZooKeeper花费了至少200ms来选举一个新的Leader,第三，随着Followers恢复，ZooKeeper能够在启动处理请求时，能快速的提升吞吐。
+* 图中定义的事件：
+ * 1.follower的失效和恢复.
+ * 2.不同的follower失效和恢复
+ * 3.leader的失效.
+ * 4.两个follower同时失效和恢复.
+ * 5.另一个leader失效.
+* 这张图中有一些重要的观测值.首先，如果followers失效并快速恢复,zookeeper可以持续保持高吞吐而不受影响;最重要的是，leader推举算法允许系统快速恢复以防止吞吐大幅度下降.在我们的观测中,zookeeper只花费不到200ms来推举一个新的leader;第三点,当follower恢复并开始处理请求时,zookeeper的吞吐也会回升.
