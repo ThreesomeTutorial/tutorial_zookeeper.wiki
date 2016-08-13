@@ -76,19 +76,12 @@ ZooKeeper支持监听的概念。客户端可以设置一个Znode的监听器。
 * ZooKeeper使用一种定制的原子消息协议(这个协议应该是核心吧)。由于消息层是原子的。ZooKeeper能够保证服务器之间的一致性。当Leader接收到一个写请求时，它会将写处理和状态的转变放在一个事务里，并在最终形成一个新的状态。
 
 ### 使用
-* zk的编程接口是被有意简单设计的。无论如何，您都可以实现很多高阶操作，如同步原语、组成员、所有权等等。一些分布式应用程序已经在使用它了: [待定：可以通过白皮书和视频演示添加使用]。有关更多信息，请参见[待定]
+* zk的编程接口是被有意简单设计的。无论如何，您都可以实现很多高阶操作，如同步原语、组内成员关系、所有权关系等等。一些分布式应用程序已经在使用它了: [待定：可以通过白皮书和视频演示添加使用]。有关更多信息，请参见[待定]
 
 ### perfomance
 * zookeeper性能真的很好吗？它的开发人员通过yahoo的使用证明了它的高性能。
 测试在一个2Ghz的骁龙服务器、两个stata 15k rpm的驱动器上进行，其中一个用于日志记录，快照写入操作系统的驱动器中。读写请求都是1k。服务个数决定zookeeper集群的大小，用大约30服务器模拟客户端请求，zk集群保证可以给客户提供链接（注：个人理解，加大请求量直到不能对外提供服务为止）。
 * 测试的是读写的吞吐量：![](https://zookeeper.apache.org/doc/r3.3.3/images/zkperfRW-3.2.jpg)
-
-* 结果：
-* Failure and recovery of a follower
-* Failure and recovery of a different follower
-* Failure of the leader
-* Failure and recovery of two followers
-* Failure of another leader
 
 ### 可靠性
 * 为了展示系统在植入失败时超时的情况，我们在7台服务器上运行了ZooKeeper服务。在先到相同的服务饱和下同时有30%的写操作。
